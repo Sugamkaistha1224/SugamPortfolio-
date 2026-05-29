@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="description" content="Sugam Kaistha – AI/ML Developer, Space Tech Enthusiast, Founder of KaisthaGroups"/>
+<title>Sugam Kaistha | AI Developer & Space Tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #050a14;
+    --bg2: #070e1c;
+    --surface: #0c1628;
+    --surface2: #111e35;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --gold: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: rgba(0,212,255,0.15);
+    --glow: 0 0 30px rgba(0,212,255,0.3);
+    --glow2: 0 0 30px rgba(124,58,237,0.3);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Syne',sans-serif;
+    overflow-x:hidden;
+    cursor:none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor{
+    position:fixed;width:12px;height:12px;
+    background:var(--accent);border-radius:50%;
+    pointer-events:none;z-index:9999;
+    transition:transform 0.1s ease;
+    box-shadow:0 0 15px var(--accent);
+    transform:translate(-50%,-50%);
+  }
+  .cursor-ring{
+    position:fixed;width:40px;height:40px;
+    border:1px solid rgba(0,212,255,0.5);
+    border-radius:50%;pointer-events:none;
+    z-index:9998;transition:transform 0.15s ease,width 0.3s,height 0.3s;
+    transform:translate(-50%,-50%);
+  }
+
+  /* CANVAS */
+  #starfield{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    z-index:0;pointer-events:none;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:1rem 2rem;
+    display:flex;align-items:center;justify-content:space-between;
+    background:rgba(5,10,20,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-logo{
+    font-family:'Orbitron',monospace;
+    font-size:1.1rem;font-weight:700;
+    color:var(--accent);
+    text-decoration:none;
+    letter-spacing:2px;
+  }
+  .nav-logo span{color:var(--accent2);}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{
+    color:var(--muted);text-decoration:none;
+    font-size:0.82rem;font-weight:600;
+    letter-spacing:1.5px;text-transform:uppercase;
+    transition:color 0.3s;
+    position:relative;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;bottom:-4px;left:0;
+    width:0;height:1px;background:var(--accent);
+    transition:width 0.3s;
+  }
+  .nav-links a:hover{color:var(--accent);}
+  .nav-links a:hover::after{width:100%;}
+  .hamburger{
+    display:none;flex-direction:column;gap:5px;
+    cursor:pointer;padding:5px;
+  }
+  .hamburger span{
+    display:block;width:24px;height:2px;
+    background:var(--accent);
+    transition:all 0.3s;
+  }
+
+  /* SECTIONS */
+  section{position:relative;z-index:1;}
+
+  /* HERO */
+  #home{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:6rem 2rem 3rem;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-content{
+    max-width:800px;
+    animation:fadeUp 1s ease forwards;
+    opacity:0;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:0.5rem;
+    padding:0.4rem 1.2rem;
+    border:1px solid var(--accent);
+    border-radius:999px;
+    font-size:0.72rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:2rem;
+    font-family:'JetBrains Mono',monospace;
+    background:rgba(0,212,255,0.05);
+  }
+  .hero-badge::before{
+    content:'';width:6px;height:6px;
+    background:var(--accent3);border-radius:50%;
+    animation:pulse 1.5s infinite;
+  }
+  .hero-name{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(2.5rem,8vw,5.5rem);
+    font-weight:900;
+    line-height:1;
+    margin-bottom:0.5rem;
+    background:linear-gradient(135deg,#fff 0%,var(--accent) 50%,var(--accent2) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:clamp(0.9rem,2.5vw,1.2rem);
+    color:var(--muted);
+    margin-bottom:1.5rem;
+    letter-spacing:1px;
+  }
+  .hero-title span{color:var(--accent);font-weight:500;}
+  .hero-desc{
+    font-size:1.05rem;color:var(--muted);
+    max-width:550px;margin:0 auto 2.5rem;
+    line-height:1.8;
+  }
+  .hero-btns{
+    display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  }
+  .btn-primary{
+    padding:0.85rem 2.2rem;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;border:none;border-radius:4px;
+    font-family:'Orbitron',monospace;
+    font-size:0.75rem;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;
+    cursor:pointer;text-decoration:none;
+    position:relative;overflow:hidden;
+    transition:transform 0.2s,box-shadow 0.2s;
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--glow);
+  }
+  .btn-outline{
+    padding:0.85rem 2.2rem;
+    background:transparent;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    border-radius:4px;
+    font-family:'Orbitron',monospace;
+    font-size:0.75rem;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;
+    cursor:pointer;text-decoration:none;
+    transition:all 0.3s;
+  }
+  .btn-outline:hover{
+    background:rgba(0,212,255,0.1);
+    box-shadow:var(--glow);
+    transform:translateY(-2px);
+  }
+  .hero-stats{
+    display:flex;gap:2rem;justify-content:center;
+    margin-top:3rem;flex-wrap:wrap;
+  }
+  .stat{text-align:center;}
+  .stat-num{
+    font-family:'Orbitron',monospace;
+    font-size:2rem;font-weight:700;
+    color:var(--accent);
+    display:block;
+  }
+  .stat-label{
+    font-size:0.7rem;color:var(--muted);
+    text-transform:uppercase;letter-spacing:1px;
+  }
+
+  /* ORBIT RING */
+  .hero-ring{
+    position:absolute;
+    width:500px;height:500px;
+    border:1px solid rgba(0,212,255,0.08);
+    border-radius:50%;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    animation:spin 30s linear infinite;
+    pointer-events:none;
+  }
+  .hero-ring::before{
+    content:'';position:absolute;
+    width:8px;height:8px;background:var(--accent);
+    border-radius:50%;top:0;left:50%;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 15px var(--accent);
+  }
+  .hero-ring2{
+    width:700px;height:700px;
+    animation:spin 50s linear infinite reverse;
+    border-color:rgba(124,58,237,0.06);
+  }
+  .hero-ring2::before{background:var(--accent2);box-shadow:0 0 15px var(--accent2);}
+
+  /* ABOUT */
+  #about{
+    padding:6rem 2rem;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  }
+  .section-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;color:var(--accent);
+    letter-spacing:3px;text-transform:uppercase;
+    margin-bottom:0.75rem;
+  }
+  .section-title{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    font-weight:700;
+    margin-bottom:1rem;
+  }
+  .section-title span{color:var(--accent);}
+  .container{max-width:1100px;margin:0 auto;}
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:4rem;align-items:start;
+    margin-top:3rem;
+  }
+  .about-text p{
+    color:var(--muted);line-height:1.9;margin-bottom:1rem;
+    font-size:0.97rem;
+  }
+  .about-info{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:1rem;margin-top:2rem;
+  }
+  .info-item{
+    padding:1rem;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:var(--surface);
+  }
+  .info-label{
+    font-size:0.65rem;color:var(--muted);
+    text-transform:uppercase;letter-spacing:2px;
+    margin-bottom:0.25rem;
+  }
+  .info-val{
+    font-size:0.88rem;color:var(--text);font-weight:500;
+  }
+  .about-skills h3{
+    font-family:'Orbitron',monospace;
+    font-size:1rem;color:var(--accent);
+    margin-bottom:1.5rem;letter-spacing:1px;
+  }
+  .skill-tags{
+    display:flex;flex-wrap:wrap;gap:0.5rem;
+    margin-bottom:2rem;
+  }
+  .tag{
+    padding:0.4rem 0.9rem;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:3px;
+    font-size:0.72rem;
+    font-family:'JetBrains Mono',monospace;
+    color:var(--accent);
+    letter-spacing:0.5px;
+    transition:all 0.2s;
+  }
+  .tag:hover{
+    background:rgba(0,212,255,0.1);
+    border-color:var(--accent);
+    box-shadow:var(--glow);
+  }
+  .tag.purple{color:var(--accent2);border-color:rgba(124,58,237,0.3);}
+  .tag.purple:hover{background:rgba(124,58,237,0.1);border-color:var(--accent2);}
+  .tag.green{color:var(--accent3);border-color:rgba(16,185,129,0.3);}
+
+  /* PROJECTS */
+  #projects{
+    padding:6rem 2rem;
+    background:var(--bg);
+  }
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+    gap:1.5rem;
+    margin-top:3rem;
+  }
+  .project-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:1.8rem;
+    position:relative;
+    overflow:hidden;
+    transition:all 0.3s;
+    cursor:pointer;
+  }
+  .project-card::before{
+    content:'';
+    position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transform:scaleX(0);transform-origin:left;
+    transition:transform 0.3s;
+  }
+  .project-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(0,212,255,0.35);
+    box-shadow:var(--glow),0 20px 40px rgba(0,0,0,0.4);
+  }
+  .project-card:hover::before{transform:scaleX(1);}
+  .project-icon{
+    width:44px;height:44px;
+    background:linear-gradient(135deg,rgba(0,212,255,0.15),rgba(124,58,237,0.15));
+    border:1px solid var(--border);
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;margin-bottom:1.2rem;
+  }
+  .project-name{
+    font-family:'Orbitron',monospace;
+    font-size:0.92rem;font-weight:700;
+    margin-bottom:0.6rem;color:var(--text);
+    letter-spacing:0.5px;
+  }
+  .project-desc{
+    font-size:0.82rem;color:var(--muted);
+    line-height:1.7;margin-bottom:1.2rem;
+  }
+  .project-tech{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.2rem;}
+  .project-tech span{
+    font-size:0.62rem;
+    font-family:'JetBrains Mono',monospace;
+    padding:0.2rem 0.6rem;
+    background:rgba(0,212,255,0.07);
+    border:1px solid rgba(0,212,255,0.2);
+    border-radius:2px;color:var(--accent);
+  }
+  .project-link{
+    font-size:0.75rem;
+    font-family:'JetBrains Mono',monospace;
+    color:var(--accent);text-decoration:none;
+    display:flex;align-items:center;gap:0.4rem;
+    transition:gap 0.2s;
+    letter-spacing:0.5px;
+  }
+  .project-link:hover{gap:0.7rem;}
+
+  /* ACHIEVEMENTS */
+  #achievements{
+    padding:6rem 2rem;
+    background:var(--bg2);
+  }
+  .achievements-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:1.5rem;margin-top:3rem;
+  }
+  .ach-card{
+    background:var(--surface);
+    border:1px solid rgba(245,158,11,0.2);
+    border-radius:8px;padding:2rem;
+    position:relative;overflow:hidden;
+    transition:all 0.3s;
+  }
+  .ach-card::after{
+    content:'';
+    position:absolute;top:-50%;right:-50%;
+    width:100%;height:100%;
+    background:radial-gradient(circle,rgba(245,158,11,0.05) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .ach-card:hover{
+    border-color:var(--gold);
+    box-shadow:0 0 30px rgba(245,158,11,0.15);
+    transform:translateY(-3px);
+  }
+  .ach-icon{font-size:2rem;margin-bottom:1rem;}
+  .ach-title{
+    font-family:'Orbitron',monospace;
+    font-size:0.85rem;font-weight:700;
+    color:var(--gold);margin-bottom:0.5rem;
+    letter-spacing:0.5px;
+  }
+  .ach-desc{font-size:0.8rem;color:var(--muted);line-height:1.6;}
+
+  /* EDUCATION & TIMELINE */
+  #education{padding:6rem 2rem;background:var(--bg);}
+  .timeline{
+    position:relative;padding-left:2rem;
+    margin-top:3rem;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;left:0;top:0;bottom:0;
+    width:1px;
+    background:linear-gradient(180deg,var(--accent),var(--accent2),transparent);
+  }
+  .timeline-item{
+    position:relative;margin-bottom:2.5rem;
+    padding-left:1.5rem;
+  }
+  .timeline-dot{
+    position:absolute;left:-2.4rem;top:0.3rem;
+    width:10px;height:10px;
+    background:var(--accent);border-radius:50%;
+    box-shadow:0 0 10px var(--accent);
+  }
+  .timeline-year{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;color:var(--accent);
+    letter-spacing:2px;margin-bottom:0.4rem;
+  }
+  .timeline-title{
+    font-family:'Orbitron',monospace;
+    font-size:0.95rem;font-weight:700;
+    margin-bottom:0.3rem;
+  }
+  .timeline-sub{
+    font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem;
+  }
+  .timeline-desc{font-size:0.82rem;color:var(--muted);line-height:1.7;}
+
+  /* CERTIFICATIONS */
+  #certifications{padding:6rem 2rem;background:var(--bg2);}
+  .cert-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:1.5rem;margin-top:3rem;
+  }
+  .cert-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;padding:1.8rem;
+    transition:all 0.3s;
+    position:relative;overflow:hidden;
+  }
+  .cert-card::before{
+    content:'';position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,rgba(0,212,255,0.03),rgba(124,58,237,0.03));
+    pointer-events:none;
+  }
+  .cert-card:hover{
+    border-color:rgba(0,212,255,0.4);
+    transform:translateY(-3px);
+    box-shadow:var(--glow);
+  }
+  .cert-logo{
+    width:40px;height:40px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;margin-bottom:1rem;
+  }
+  .cert-name{
+    font-family:'Orbitron',monospace;
+    font-size:0.82rem;font-weight:700;
+    color:var(--text);margin-bottom:0.5rem;
+    letter-spacing:0.5px;
+  }
+  .cert-desc{font-size:0.78rem;color:var(--muted);line-height:1.6;}
+
+  /* CONTACT */
+  #contact{
+    padding:6rem 2rem;
+    background:var(--bg);
+    text-align:center;
+  }
+  .contact-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:1.5rem;margin-top:3rem;max-width:800px;margin-left:auto;margin-right:auto;
+  }
+  .contact-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;padding:2rem;
+    transition:all 0.3s;
+    text-decoration:none;
+    display:block;
+  }
+  .contact-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-3px);
+    box-shadow:var(--glow);
+  }
+  .contact-icon{font-size:1.8rem;margin-bottom:0.8rem;}
+  .contact-label{
+    font-size:0.65rem;color:var(--muted);
+    text-transform:uppercase;letter-spacing:2px;
+    margin-bottom:0.4rem;
+  }
+  .contact-val{
+    font-size:0.85rem;color:var(--accent);
+    font-family:'JetBrains Mono',monospace;
+    word-break:break-all;
+  }
+  .social-links{
+    display:flex;gap:1rem;justify-content:center;
+    margin-top:3rem;flex-wrap:wrap;
+  }
+  .social-link{
+    padding:0.75rem 1.5rem;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:4px;
+    color:var(--text);text-decoration:none;
+    font-size:0.75rem;
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:1px;
+    transition:all 0.3s;
+    display:flex;align-items:center;gap:0.5rem;
+  }
+  .social-link:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+    box-shadow:var(--glow);
+    transform:translateY(-2px);
+  }
+
+  /* FOOTER */
+  footer{
+    padding:2rem;
+    border-top:1px solid var(--border);
+    text-align:center;
+    font-size:0.75rem;color:var(--muted);
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:1px;
+    background:var(--bg2);
+    position:relative;z-index:1;
+  }
+  footer span{color:var(--accent);}
+
+  /* MOBILE NAV */
+  @media(max-width:768px){
+    .hamburger{display:flex;}
+    .nav-links{
+      position:fixed;top:0;right:-100%;
+      width:75%;height:100vh;
+      background:rgba(7,14,28,0.98);
+      backdrop-filter:blur(20px);
+      flex-direction:column;
+      justify-content:center;align-items:center;
+      gap:2.5rem;
+      transition:right 0.4s ease;
+      border-left:1px solid var(--border);
+      z-index:200;
+    }
+    .nav-links.open{right:0;}
+    .nav-links a{font-size:1rem;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-info{grid-template-columns:1fr 1fr;}
+    .hero-ring,.hero-ring2{display:none;}
+    body{cursor:auto;}
+    .cursor,.cursor-ring{display:none;}
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes spin{
+    from{transform:translate(-50%,-50%) rotate(0deg);}
+    to{transform:translate(-50%,-50%) rotate(360deg);}
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:0.5;transform:scale(0.8);}
+  }
+  .reveal{
+    opacity:0;transform:translateY(20px);
+    transition:opacity 0.7s ease,transform 0.7s ease;
+  }
+  .reveal.visible{opacity:1;transform:none;}
+  .delay-1{transition-delay:0.1s;}
+  .delay-2{transition-delay:0.2s;}
+  .delay-3{transition-delay:0.3s;}
+  .delay-4{transition-delay:0.4s;}
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:4px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">SK<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#education">Timeline</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-ring"></div>
+  <div class="hero-ring hero-ring2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for Opportunities</div>
+    <h1 class="hero-name">SUGAM<br/>KAISTHA</h1>
+    <p class="hero-title">AI/ML Developer &nbsp;·&nbsp; <span>Space Tech Enthusiast</span> &nbsp;·&nbsp; KaisthaGroups Founder</p>
+    <p class="hero-desc">Driven CS student specializing in AIML — building intelligent systems, AR/VR platforms, and innovative AI applications from the foothills of Himachal Pradesh.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="mailto:Sugamkaistha95@gmail.com" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">4+</span><span class="stat-label">Hackathon Wins</span></div>
+      <div class="stat"><span class="stat-num">20+</span><span class="stat-label">Projects Built</span></div>
+      <div class="stat"><span class="stat-num">2</span><span class="stat-label">Cloud Certifications</span></div>
+      <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Years Coding</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label reveal">// Who I Am</p>
+    <h2 class="section-title reveal delay-1">About <span>Me</span></h2>
+    <div class="about-grid">
+      <div class="about-text reveal delay-2">
+        <p>I'm Sugam Kaistha, a B.E. Computer Science student at Chandigarh University (2022–2026), specializing in Artificial Intelligence and Machine Learning. Based in Nagrota Bagwan, Himachal Pradesh, I'm the founder of <strong style="color:var(--accent)">KaisthaGroups</strong>.</p>
+        <p>My work spans AR/VR space exploration platforms, AI-powered gardening systems, cybersecurity tools, and web apps. I've won hackathons at the national level — including NASA Space Apps Challenge and Nav-Ation AI War — and earned certifications from Microsoft Azure and Oracle Cloud.</p>
+        <p>I believe in building things that matter — merging cutting-edge AI with real-world impact, whether it's monitoring plants, tracking the ISS, or helping users navigate legal systems with AI.</p>
+        <div class="about-info">
+          <div class="info-item">
+            <div class="info-label">Location</div>
+            <div class="info-val">Nagrota Bagwan, HP</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Email</div>
+            <div class="info-val" style="font-size:0.75rem">Sugamkaistha95@gmail.com</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Phone</div>
+            <div class="info-val">+91 78768 21174</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Status</div>
+            <div class="info-val" style="color:var(--accent3)">● Open to Work</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-skills reveal delay-3">
+        <h3>// Tech Stack</h3>
+        <div class="skill-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">NodeJS</span>
+          <span class="tag">ReactJS</span>
+          <span class="tag">Python</span>
+        </div>
+        <h3>// Libraries & Tools</h3>
+        <div class="skill-tags">
+          <span class="tag purple">NumPy</span>
+          <span class="tag purple">Pandas</span>
+          <span class="tag purple">Matplotlib</span>
+          <span class="tag purple">Seaborn</span>
+          <span class="tag purple">TensorFlow</span>
+          <span class="tag purple">NLTK</span>
+          <span class="tag purple">Three.js</span>
+          <span class="tag purple">WebXR</span>
+        </div>
+        <h3>// Domain Expertise</h3>
+        <div class="skill-tags">
+          <span class="tag green">Machine Learning</span>
+          <span class="tag green">Deep Learning</span>
+          <span class="tag green">NLP</span>
+          <span class="tag green">Web Dev</span>
+          <span class="tag green">AR/VR</span>
+          <span class="tag green">Data Analysis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label reveal">// What I've Built</p>
+    <h2 class="section-title reveal delay-1">Featured <span>Projects</span></h2>
+    <div class="projects-grid">
+
+      <div class="project-card reveal delay-1">
+        <div class="project-icon">🚀</div>
+        <div class="project-name">AstroGuide – Virtual Space Experience</div>
+        <p class="project-desc">Interactive AR/VR space exploration platform with live ISS tracking, real-time movement data, and immersive space navigation built using WebXR and Three.js.</p>
+        <div class="project-tech"><span>WebXR</span><span>Three.js</span><span>AR/VR</span></div>
+        <a href="https://sugamkaistha.vercel.app" target="_blank" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card reveal delay-2">
+        <div class="project-icon">🌱</div>
+        <div class="project-name">Alfa-Tech – Smart Gardening AI</div>
+        <p class="project-desc">Experimental development ecosystem featuring an AI system for plant monitoring, soil analysis, and automated care insights powered by TensorFlow and ML models.</p>
+        <div class="project-tech"><span>TensorFlow</span><span>Python</span><span>ML</span></div>
+        <a href="https://green-garden-azure.vercel.app/" target="_blank" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card reveal delay-3">
+        <div class="project-icon">📰</div>
+        <div class="project-name">E-Newspaper AI</div>
+        <p class="project-desc">AI-powered digital newspaper platform delivering smart, fast, and interactive news reading experiences with intelligent content curation.</p>
+        <div class="project-tech"><span>AI</span><span>ReactJS</span><span>NodeJS</span></div>
+        <a href="https://enewspaperai.vercel.app/" target="_blank" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card reveal delay-1">
+        <div class="project-icon">🛡️</div>
+        <div class="project-name">Cyber Intel Hub</div>
+        <p class="project-desc">Full-stack cybersecurity app with real-time diagnostics, AI-enhanced threat insights, behavioral attack detection, VPN/IP monitoring, and speed testing.</p>
+        <div class="project-tech"><span>Python</span><span>AI</span><span>Security</span></div>
+        <a href="https://cyber-insight-ai-two.vercel.app/" target="_blank" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card reveal delay-2">
+        <div class="project-icon">⚖️</div>
+        <div class="project-name">Nyaya Sahyog AI</div>
+        <p class="project-desc">India's first AI-driven legal companion — instant guide to the Constitution, laws, rights, and justice. Making Indian legal content accessible to everyone.</p>
+        <div class="project-tech"><span>NLP</span><span>AI</span><span>ReactJS</span></div>
+        <a href="https://nyaya-sahyog-ai.vercel.app/" target="_blank" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card reveal delay-3">
+        <div class="project-icon">💊</div>
+        <div class="project-name">MediCore AI</div>
+        <p class="project-desc">AI-powered medical assistance platform offering symptom checking and emergency aid guidance to help users get quick health insights and consultations.</p>
+        <div class="project-tech"><span>AI</span><span>Python</span><span>ML</span></div>
+        <a href="https://vital-aid-ai.vercel.app/" target="_blank" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card reveal delay-1">
+        <div class="project-icon">🌌</div>
+        <div class="project-name">Nav-Ation AI</div>
+        <p class="project-desc">AI virtual assistant with voice command capabilities for virtual study, personal dashboard, and 3D/AR/VR zones for interactive learning experiences.</p>
+        <div class="project-tech"><span>Voice AI</span><span>AR</span><span>ReactJS</span></div>
+        <a href="https://official-nav-ation-ai.vercel.app/" target="_blank" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card reveal delay-2">
+        <div class="project-icon">🌺</div>
+        <div class="project-name">Guardian Safe</div>
+        <p class="project-desc">Advanced AI-powered emergency assistance with real-time location tracking and 24/7 safety monitoring designed specifically for women's safety.</p>
+        <div class="project-tech"><span>AI</span><span>GPS</span><span>Safety</span></div>
+        <a href="https://guardian-safe.vercel.app/" target="_blank" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card reveal delay-3">
+        <div class="project-icon">🖥️</div>
+        <div class="project-name">Future OS – Sugam-OS</div>
+        <p class="project-desc">Online platform combining all apps with AI, personal dashboard, games, education, and a virtual zone — an entire OS experience in the browser.</p>
+        <div class="project-tech"><span>ReactJS</span><span>AI</span><span>NodeJS</span></div>
+        <a href="https://future-os-sugamk.vercel.app/" target="_blank" class="project-link">View Project →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <p class="section-label reveal">// Recognition</p>
+    <h2 class="section-title reveal delay-1">Awards & <span>Achievements</span></h2>
+    <div class="achievements-grid">
+      <div class="ach-card reveal delay-1">
+        <div class="ach-icon">🏆</div>
+        <div class="ach-title">Nav-Ation AI War Hackathon 2025</div>
+        <p class="ach-desc">Winner — recognized for building an innovative AI-based solution under competitive conditions against top engineering teams.</p>
+      </div>
+      <div class="ach-card reveal delay-2">
+        <div class="ach-icon">🚀</div>
+        <div class="ach-title">NASA Space Apps Challenge 2023</div>
+        <p class="ach-desc">Winner — awarded for developing a creative, space-focused technological solution that earned global recognition from NASA's challenge panel.</p>
+      </div>
+      <div class="ach-card reveal delay-3">
+        <div class="ach-icon">🥇</div>
+        <div class="ach-title">CodeSquaad Hackathon 2024 — 1st Place</div>
+        <p class="ach-desc">First place — honored for delivering a high-quality project with strong technical implementation among national-level participants.</p>
+      </div>
+      <div class="ach-card reveal delay-4">
+        <div class="ach-icon">⭐</div>
+        <div class="ach-title">Best Projection Badge – Young Space Forum 2024</div>
+        <p class="ach-desc">Awarded by LTBO for excellence in spacetech presentation and conceptual work at the Young Space Forum organized event.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION TIMELINE -->
+<section id="education">
+  <div class="container">
+    <p class="section-label reveal">// My Journey</p>
+    <h2 class="section-title reveal delay-1">Education & <span>Experience</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem" class="edu-grid">
+      <div>
+        <h3 style="font-family:'Orbitron',monospace;font-size:0.85rem;color:var(--accent);letter-spacing:2px;margin-bottom:2rem;text-transform:uppercase" class="reveal">Education</h3>
+        <div class="timeline">
+          <div class="timeline-item reveal delay-1">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Aug 2022 – June 2026</div>
+            <div class="timeline-title">B.E. CS & Engineering – AIML</div>
+            <div class="timeline-sub">Chandigarh University, Mohali, Punjab</div>
+            <div class="timeline-desc">Specialization in Artificial Intelligence & Machine Learning. Core focus on deep learning, NLP, data science, and software engineering.</div>
+          </div>
+          <div class="timeline-item reveal delay-2">
+            <div class="timeline-dot" style="background:var(--accent2);box-shadow:0 0 10px var(--accent2)"></div>
+            <div class="timeline-year">March 2021 – Feb 2022</div>
+            <div class="timeline-title">12th – Non-Medical (HP Board)</div>
+            <div class="timeline-sub">Himalayan Public School, Nagrota Bagwan, HP</div>
+            <div class="timeline-desc">Completed with strong foundation in Physics, Chemistry, and Mathematics.</div>
+          </div>
+          <div class="timeline-item reveal delay-3">
+            <div class="timeline-dot" style="background:var(--accent3);box-shadow:0 0 10px var(--accent3)"></div>
+            <div class="timeline-year">March 2019 – Feb 2020</div>
+            <div class="timeline-title">10th (HP Board)</div>
+            <div class="timeline-sub">Himalayan Public School, Nagrota Bagwan, HP</div>
+            <div class="timeline-desc">Completed 10th standard through Himachal Pradesh Board of Education.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Orbitron',monospace;font-size:0.85rem;color:var(--accent2);letter-spacing:2px;margin-bottom:2rem;text-transform:uppercase" class="reveal">Experience</h3>
+        <div class="timeline" style="--accent:var(--accent2)">
+          <div class="timeline-item reveal delay-1">
+            <div class="timeline-dot" style="background:var(--accent2);box-shadow:0 0 10px var(--accent2)"></div>
+            <div class="timeline-year" style="color:var(--accent2)">2025 – Present</div>
+            <div class="timeline-title">Founder & Software Developer</div>
+            <div class="timeline-sub">KaisthaGroups</div>
+            <div class="timeline-desc">Creating software, games, AI models, and cybersecurity projects for mobile apps and websites. Building AI-powered platforms serving thousands of users.</div>
+          </div>
+          <div class="timeline-item reveal delay-2">
+            <div class="timeline-dot" style="background:var(--gold);box-shadow:0 0 10px var(--gold)"></div>
+            <div class="timeline-year" style="color:var(--gold)">2024 – 2025</div>
+            <div class="timeline-title">Data Analyst & Web Developer</div>
+            <div class="timeline-sub">Life To & Beyond Organization</div>
+            <div class="timeline-desc">Created adverts, branding, signage, and media products. Handled data analytics and web development responsibilities.</div>
+          </div>
+          <div class="timeline-item reveal delay-3">
+            <div class="timeline-dot" style="background:var(--accent3);box-shadow:0 0 10px var(--accent3)"></div>
+            <div class="timeline-year" style="color:var(--accent3)">2023 – 2024</div>
+            <div class="timeline-title">Web Developer & Data Analyst</div>
+            <div class="timeline-sub">Web-Strome</div>
+            <div class="timeline-desc">Designed and developed web solutions, managed data pipelines, and created original digital and printed products.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <p class="section-label reveal">// Verified Skills</p>
+    <h2 class="section-title reveal delay-1">Certifi<span>cations</span></h2>
+    <div class="cert-grid">
+      <div class="cert-card reveal delay-1">
+        <div class="cert-logo" style="background:rgba(0,120,212,0.15)">☁️</div>
+        <div class="cert-name">Microsoft Azure AI Fundamentals (AI-900)</div>
+        <p class="cert-desc">Certified in foundational AI concepts, machine learning workflows, computer vision, NLP, and Azure AI services. Issued by Microsoft.</p>
+      </div>
+      <div class="cert-card reveal delay-2">
+        <div class="cert-logo" style="background:rgba(245,130,32,0.15)">🔶</div>
+        <div class="cert-name">Oracle Cloud Infrastructure 2024 – Generative AI</div>
+        <p class="cert-desc">Skilled in OCI GenAI tools, large language model deployment, prompt engineering, and cloud-based AI workflows. Issued by Oracle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label reveal">// Let's Connect</p>
+    <h2 class="section-title reveal delay-1">Get In <span>Touch</span></h2>
+    <p class="reveal delay-2" style="color:var(--muted);max-width:500px;margin:0.5rem auto 0;font-size:0.92rem;line-height:1.8">Open to collaborations, projects, and opportunities. Drop a message anytime!</p>
+    <div class="contact-grid">
+      <a href="mailto:Sugamkaistha95@gmail.com" class="contact-card reveal delay-1">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">Sugamkaistha95@gmail.com</div>
+      </a>
+      <a href="tel:+917876821174" class="contact-card reveal delay-2">
+        <div class="contact-icon">📱</div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-val">+91 78768 21174</div>
+      </a>
+      <a href="https://maps.app.goo.gl/3xYLQpissKgo5mqM8" target="_blank" class="contact-card reveal delay-3">
+        <div class="contact-icon">📍</div>
+        <div class="contact-label">Location</div>
+        <div class="contact-val">Nagrota Bagwan, HP, India</div>
+      </a>
+    </div>
+    <div class="social-links reveal delay-2">
+      <a href="https://www.linkedin.com/in/sugam-kaistha" target="_blank" class="social-link">🔗 LinkedIn</a>
+      <a href="https://github.com/Sugamkaistha1224" target="_blank" class="social-link">⚡ GitHub</a>
+      <a href="https://www.kaisthagroups.com/" target="_blank" class="social-link">🌐 KaisthaGroups</a>
+      <a href="https://www.youtube.com/@SUGAMCREATIONS/videos" target="_blank" class="social-link">▶ YouTube</a>
+      <a href="https://sugamkaistha.vercel.app" target="_blank" class="social-link">🚀 Live Portfolio</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & Built by <span>Sugam Kaistha</span> &nbsp;·&nbsp; Nagrota Bagwan, Himachal Pradesh &nbsp;·&nbsp; <span>2025</span></p>
+</footer>
+
+<script>
+// STARFIELD
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let stars = [];
+function resize(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+function initStars(){
+  stars = [];
+  for(let i=0;i<180;i++){
+    stars.push({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height,
+      r:Math.random()*1.5+0.3,
+      o:Math.random()*0.7+0.1,
+      speed:Math.random()*0.15+0.03,
+      twinkle:Math.random()*Math.PI*2
+    });
+  }
+}
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    s.twinkle+=0.02;
+    const opacity = s.o*(0.7+0.3*Math.sin(s.twinkle));
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${180+Math.random()*30},${210+Math.random()*20},255,${opacity})`;
+    ctx.fill();
+    s.y-=s.speed;
+    if(s.y<0){s.y=canvas.height;s.x=Math.random()*canvas.width;}
+  });
+  requestAnimationFrame(drawStars);
+}
+resize();initStars();drawStars();
+window.addEventListener('resize',()=>{resize();initStars();});
+
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function updateRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(updateRing);
+}
+updateRing();
+document.querySelectorAll('a,button,.project-card,.ach-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(2)';
+    ring.style.width='60px';ring.style.height='60px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.width='40px';ring.style.height='40px';
+  });
+});
+
+// HAMBURGER
+const ham = document.getElementById('hamburger');
+const nav = document.getElementById('navLinks');
+ham.addEventListener('click',()=>{
+  nav.classList.toggle('open');
+});
+nav.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>nav.classList.remove('open'));
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// EDU GRID RESPONSIVE
+function fixGrid(){
+  const g = document.querySelector('.edu-grid');
+  if(!g)return;
+  if(window.innerWidth<768){
+    g.style.gridTemplateColumns='1fr';
+    g.style.gap='2rem';
+  } else {
+    g.style.gridTemplateColumns='1fr 1fr';
+    g.style.gap='4rem';
+  }
+}
+fixGrid();
+window.addEventListener('resize',fixGrid);
+</script>
+</body>
+</html>
